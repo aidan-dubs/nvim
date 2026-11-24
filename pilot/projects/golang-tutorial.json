@@ -1,0 +1,6 @@
+[
+    {
+        "name": "Go run",
+        "command": "go run ."
+    }
+]

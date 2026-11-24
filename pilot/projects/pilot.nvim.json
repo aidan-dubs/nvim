@@ -1,0 +1,6 @@
+[
+    {
+        "name": "put name of command here",
+        "command": "echo 'Hello, World!'"
+    }
+]

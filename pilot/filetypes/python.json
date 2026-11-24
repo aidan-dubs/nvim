@@ -1,0 +1,6 @@
+[
+    {
+        "name": "Python run file",
+        "command": "python3 {{file_path_relative}}"
+    }
+]

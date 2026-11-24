@@ -1,0 +1,160 @@
+return {
+	{
+		"saghen/blink.cmp",
+		-- optional: provides snippets for the snippet source
+		dependencies = {
+			"rafamadriz/friendly-snippets",
+			{
+				"L3MON4D3/LuaSnip",
+				version = "v2.*",
+				config = function()
+					require("luasnip").setup({ enable_autosnippets = true })
+					require("luasnip.loaders.from_lua").lazy_load({
+						paths = { vim.fn.stdpath("config") .. "/snippets" },
+					})
+					vim.api.nvim_create_user_command("LuaSnipEdit", function()
+						require("luasnip.loaders").edit_snippet_files({
+							edit = function(file)
+								vim.cmd("vsplit " .. vim.fn.fnameescape(file))
+							end,
+						})
+					end, {})
+					vim.keymap.set("n", "<leader>se", "<cmd>LuaSnipEdit<cr>", { desc = "Edit snippets" })
+				end,
+			},
+		},
+
+		-- use a release tag to download pre-built binaries
+		version = "1.*",
+		-- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
+		-- build = 'cargo build --release',
+		-- If you use nix, you can build from source using latest nightly rust with:
+		-- build = 'nix run .#build-plugin',
+
+		---@module 'blink.cmp'
+		---@type blink.cmp.Config
+		opts = {
+			snippets = { preset = "luasnip" },
+			-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
+			-- 'super-tab' for mappings similar to vscode (tab to accept)
+			-- 'enter' for enter to accept
+			-- 'none' for no mappings
+			--
+			-- All presets have the following mappings:
+			-- C-space: Open menu or open docs if already open
+			-- C-n/C-p or Up/Down: Select next/previous item
+			-- C-e: Hide menu
+			-- C-k: Toggle signature help (if signature.enabled = true)
+			--
+			-- See :h blink-cmp-config-keymap for defining your own keymap
+			keymap = { preset = "enter" },
+
+			appearance = {
+				-- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+				-- Adjusts spacing to ensure icons are aligned
+				nerd_font_variant = "mono",
+			},
+
+			-- (Default) Only show the documentation popup when manually triggered
+			completion = {
+				documentation = { auto_show = true },
+				accept = {
+					auto_brackets = {
+						enabled = true,
+						kind_resolution = {
+							enabled = true,
+							blocked_filetypes = { "tex", "rust", "c", "cpp", "go" },
+						},
+					},
+				},
+			},
+
+			-- Default list of enabled providers defined so that you can extend it
+			-- elsewhere in your config, without redefining it, due to `opts_extend`
+			sources = {
+				default = { "lsp", "path", "snippets", "buffer" },
+				providers = {
+					lsp = {
+						override = {
+							-- Add ( and [ as trigger chars in tex so the menu stays open after \(
+							get_trigger_characters = function(lsp, ...)
+								local chars = lsp:get_trigger_characters(...)
+								if vim.bo.filetype == "tex" then
+									vim.list_extend(chars, { "(", "[" })
+								end
+								return chars
+							end,
+						},
+					},
+				},
+			},
+
+			-- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
+			-- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
+			-- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
+			--
+			-- See the fuzzy documentation for more information
+			fuzzy = { implementation = "prefer_rust_with_warning" },
+		},
+		opts_extend = { "sources.default" },
+	},
+	{
+		"saghen/blink.pairs",
+		dependencies = "saghen/blink.lib",
+
+		version = "*",
+		-- download prebuilt binaries from github releases, must be on a versioned release
+		build = function()
+			require("blink.pairs").download():pwait(60000)
+		end,
+		-- OR build from source
+		-- build = function() require('blink.pairs').build():pwait(60000) end,
+
+		--- @module 'blink.pairs'
+		--- @type blink.pairs.Config
+		opts = {
+			mappings = {
+				-- you can call require("blink.pairs.mappings").enable()
+				-- and require("blink.pairs.mappings").disable()
+				-- to enable/disable mappings at runtime
+				enabled = true,
+				cmdline = true,
+				-- or disable with `vim.g.pairs = false` (global) and `vim.b.pairs = false` (per-buffer)
+				-- and/or with `vim.g.blink_pairs = false` and `vim.b.blink_pairs = false`
+				disabled_filetypes = {},
+				wrap = {
+					-- move closing pair via motion
+					["<C-b>"] = "motion",
+					-- move opening pair via motion
+					["<C-S-b>"] = "motion_reverse",
+					-- set to 'treesitter' or 'treesitter_reverse' to use treesitter instead of motions
+					-- set to nil, '' or false to disable the mapping
+					-- normal_mode = {} <- for normal mode mappings, only supports 'motion' and 'motion_reverse'
+				},
+				-- see the defaults:
+				-- https://github.com/Saghen/blink.pairs/blob/main/lua/blink/pairs/config/mappings.lua#L52
+				pairs = {},
+			},
+			highlights = {
+				enabled = true,
+				-- requires require('vim._extui').enable({}), otherwise has no effect
+				cmdline = true,
+				-- set to { 'BlinkPairs' } to disable rainbow highlighting
+				groups = { "BlinkPairsOrange", "BlinkPairsPurple", "BlinkPairsBlue" },
+				unmatched_group = "BlinkPairsUnmatched",
+
+				-- highlights matching pairs under the cursor
+				matchparen = {
+					enabled = true,
+					-- known issue where typing won't update matchparen highlight, disabled by default
+					cmdline = false,
+					-- also include pairs not on top of the cursor, but surrounding the cursor
+					include_surrounding = false,
+					group = "BlinkPairsMatchParen",
+					priority = 250,
+				},
+			},
+			debug = false,
+		},
+	},
+}
