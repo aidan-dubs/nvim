@@ -1,9 +1,25 @@
+vim.api.nvim_create_autocmd("BufNew", {
+    callback = function(event)
+        local buf = event.buf
+        if vim.api.nvim_buf_get_name(buf) == "" and vim.bo[buf].buftype == "" then
+            vim.bo[buf].filetype = "markdown"
+        end
+    end,
+})
+
 vim.api.nvim_create_autocmd({ "FileType" }, {
     pattern = { "typst", "markdown", "text" },
     callback = function()
         vim.opt.wrap = true
         vim.opt.linebreak = true
         -- vim.opt.spell = true
+    end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        vim.bo.textwidth = 60
     end,
 })
 

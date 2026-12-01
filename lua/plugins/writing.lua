@@ -56,6 +56,15 @@ return {
         "blackhat-7/vellum.nvim",
         ft = "markdown",
         keys = { { "<leader>mp", "<cmd>Vellum<cr>", desc = "Markdown preview" } },
-        opts = {},
+        opts = {
+            auto_open = false
+        },
+    },
+    {
+        "bullets-vim/bullets.nvim",
+        ft = "markdown",
+        opts = {
+            enabled_file_types = { "markdown", "text", "gitcommit" },
+        },
     },
 }
