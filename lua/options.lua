@@ -79,3 +79,5 @@ vim.o.winborder = "rounded"
 vim.opt.showmode = false
 
 vim.g.scrollbar_v2_notice = false
+
+vim.opt.title = true
