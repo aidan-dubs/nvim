@@ -10,6 +10,8 @@ vim.opt.relativenumber = true
 
 vim.opt.errorbells = false
 
+vim.opt.tabclose = "uselast,left"
+
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4

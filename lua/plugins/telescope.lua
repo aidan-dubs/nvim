@@ -1,5 +1,6 @@
 return {
 
+    { "tiagovla/scope.nvim", config = true },
     {
         "nvim-telescope/telescope.nvim",
         dependencies = {
@@ -7,21 +8,56 @@ return {
                 "nvim-lua/plenary.nvim",
                 -- "gbprod/yanky.nvim",
                 { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+                "jvgrootveld/telescope-zoxide"
             },
             { "nvim-telescope/telescope-ui-select.nvim" },
         },
         config = function()
+            -- local z_utils = require("telescope._extensions.zoxide.utils")
             require("telescope").setup({
                 extensions = {
                     ["ui-select"] = {
                         require("telescope.themes").get_dropdown(),
                     },
-                    -- yank_history = {},
+                    zoxide = {
+                        prompt_title = "[ Zoxide List ]",
+
+                        -- Zoxide list command with score
+                        list_command = "zoxide query -ls",
+                        mappings = {
+                            default = {
+                                action = function(selection)
+                                    for _, bufnr in ipairs(vim.fn.tabpagebuflist()) do
+                                        vim.cmd("silent! bd! " .. bufnr)
+                                    end
+                                end,
+                                after_action = function(selection)
+                                    vim.schedule(function()
+                                        vim.cmd.tcd(selection.path)
+                                        vim.cmd("Dashboard")
+                                    end)
+                                end,
+                            },
+                            ["<C-n>"] = {
+                                action = function(selection)
+                                    vim.cmd.tabnew()
+                                end,
+                                after_action = function(selection)
+                                    vim.schedule(function()
+                                        vim.cmd.tcd(selection.path)
+                                        vim.cmd("Dashboard")
+                                    end)
+                                end,
+                            },
+                        }
+
+                    }
                 },
 
                 pickers = {},
             })
             require("telescope").load_extension("ui-select")
+            require("telescope").load_extension("zoxide")
 
             local telescope = require("telescope.builtin")
 
@@ -43,6 +79,7 @@ return {
             vim.keymap.set("n", "<leader>fgb", telescope.git_branches, { desc = "Find branches" })
             vim.keymap.set("n", "<leader>fga", telescope.git_status, { desc = "Find status" })
             vim.keymap.set("n", "<leader>fgs", telescope.git_stash, { desc = "Find stash" })
+            vim.keymap.set("n", "<A-z>", require("telescope").extensions.zoxide.list)
 
             -- vim.keymap.set(
             -- 	"n",

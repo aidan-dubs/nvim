@@ -7,11 +7,11 @@ vim.keymap.set("n", "<leader>nf", function() vim.cmd("enew") end)
 vim.keymap.set("n", "<leader>u", function() vim.cmd("Lazy sync") end)
 
 vim.keymap.set("n", "<leader><leader>", function()
-	vim.lsp.buf.code_action()
+    vim.lsp.buf.code_action()
 end)
 
 vim.keymap.set("n", "gd", function()
-	vim.lsp.buf.definition()
+    vim.lsp.buf.definition()
 end)
 
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-N>")
@@ -27,3 +27,10 @@ vim.keymap.set("n", "<A-h>", "<C-w>h")
 vim.keymap.set("n", "<A-j>", "<C-w>j")
 vim.keymap.set("n", "<A-k>", "<C-w>k")
 vim.keymap.set("n", "<A-l>", "<C-w>l")
+
+vim.keymap.set("n", "]t", function() vim.cmd("tabnext") end, { desc = "Next Tab" })
+vim.keymap.set("n", "[t", function() vim.cmd("tabprevious") end, { desc = "Previous Tab" })
+
+vim.keymap.set("n", "<leader><tab>n", function() vim.cmd("tabnew") end, { desc = "New Tab" })
+vim.keymap.set("n", "<leader><tab>d", function() vim.cmd("tabclose") end, { desc = "Close Tab" })
+vim.keymap.set("n", "<leader><tab>o", function() vim.cmd("tabonly") end, { desc = "Close Other Tabs" })

@@ -42,6 +42,13 @@ return {
                             key_format = '(%s)',
                         },
                         {
+                            icon = "  ",
+                            desc = "Zoxide",
+                            action = "Telescope zoxide list",
+                            key = "z",
+                            key_format = '(%s)',
+                        },
+                        {
                             icon = "  ",
                             desc = "Lazy sync",
                             action = "Lazy sync",
@@ -64,7 +71,6 @@ return {
                         },
                     },
                     footer = {
-                        "test"
                     },
                     vertical_center = true
                 },
