@@ -44,3 +44,4 @@ spell/*.spl
 
 # Lazy-lock (Managed per machine and with topgrade)
 lazy-lock.json
+spell/
