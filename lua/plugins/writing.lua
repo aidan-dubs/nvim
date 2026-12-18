@@ -67,4 +67,23 @@ return {
             enabled_file_types = { "markdown", "text", "gitcommit" },
         },
     },
+    {
+        'chomosuke/typst-preview.nvim',
+        lazy = false, -- or ft = 'typst'
+        version = '1.*',
+        opts = { invert_colors = 'auto', dependencies_bin = { tinymist = 'tinymist' } }
+    },
+    -- {
+    --     "Y-jiji/tinymist-kitty.nvim",
+    --     ft = "typst",
+    --     build = "cargo build --release --bin typst-term-preview",
+    --     opts = {
+    --         binary     = vim.fn.stdpath("data") .. "/lazy/tinymist-kitty.nvim/target/release/typst-term-preview",
+    --
+    --         dpi        = 96,
+    --         fits_mode  = width,
+    --         auto_start = true,
+    --         cell_px    = { w = 15, h = 34 }
+    --     },
+    -- }
 }
