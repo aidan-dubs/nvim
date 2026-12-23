@@ -9,9 +9,11 @@ return {
                 disabled_filetypes = {
                     statusline = {},
                     winbar = {
-                        "neo-tree",
+                        -- "neo-tree",
                         "toggleterm",
-                        "dashboard"
+                        "dashboard",
+                        "directory",
+                        "terminal"
                     },
                 },
                 always_show_tabline = false,
@@ -21,7 +23,7 @@ return {
             extensions = {
                 "lazy",
                 "mason",
-                "neo-tree",
+                -- "neo-tree",
                 "nvim-dap-ui",
                 "trouble",
                 "toggleterm",

@@ -17,11 +17,11 @@ return {
             },
             highlights = {
                 integrations = {
-                    telescope = true, -- default `true`
-                    notify = true, -- default `true`
-                    cmp = true, -- default `true`
-                    blink = true, -- default `true`
-                    dapui = true, -- default `true`
+                    -- telescope = true, -- default `true`
+                    notify = true,  -- default `true`
+                    cmp = true,     -- default `true`
+                    blink = true,   -- default `true`
+                    dapui = true,   -- default `true`
                     lualine = true, -- default `true`
                 },
 

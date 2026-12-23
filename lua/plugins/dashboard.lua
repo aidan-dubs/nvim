@@ -2,8 +2,9 @@ return {
     {
         "nvimdev/dashboard-nvim",
         dependencies = {
+            "nvim-tree/nvim-web-devicons",
             'xvzc/chezmoi.nvim',
-            "nvim-telescope/telescope.nvim",
+            -- "nvim-telescope/telescope.nvim",
         },
         enabled = true,
         event = function()
@@ -35,19 +36,26 @@ return {
                             key_format = '(%s)',
                         },
                         {
-                            icon = "  ",
-                            desc = "Find File",
-                            action = "Telescope find_files",
-                            key = "o",
-                            key_format = '(%s)',
-                        },
-                        {
                             icon = "  ",
-                            desc = "Zoxide",
-                            action = "Telescope zoxide list",
-                            key = "z",
+                            desc = "Directory",
+                            action = "e .",
+                            key = "d",
                             key_format = '(%s)',
                         },
+                        -- {
+                        --     icon = "  ",
+                        --     desc = "Find File",
+                        --     action = "Telescope find_files",
+                        --     key = "o",
+                        --     key_format = '(%s)',
+                        -- },
+                        -- {
+                        --     icon = "  ",
+                        --     desc = "Zoxide",
+                        --     action = "Telescope zoxide list",
+                        --     key = "z",
+                        --     key_format = '(%s)',
+                        -- },
                         {
                             icon = "  ",
                             desc = "Lazy sync",
@@ -76,6 +84,5 @@ return {
                 },
             })
         end,
-        dependencies = { { "nvim-tree/nvim-web-devicons" } },
     },
 }

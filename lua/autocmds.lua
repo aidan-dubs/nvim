@@ -1,11 +1,11 @@
-vim.api.nvim_create_autocmd("BufNew", {
-    callback = function(event)
-        local buf = event.buf
-        if vim.api.nvim_buf_get_name(buf) == "" and vim.bo[buf].buftype == "" then
-            vim.bo[buf].filetype = "markdown"
-        end
-    end,
-})
+-- vim.api.nvim_create_autocmd("BufNew", {
+--     callback = function(event)
+--         local buf = event.buf
+--         if vim.api.nvim_buf_get_name(buf) == "" and vim.bo[buf].buftype == "" then
+--             vim.bo[buf].filetype = "markdown"
+--         end
+--     end,
+-- })
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
     pattern = { "typst", "markdown", "text" },
@@ -23,7 +23,15 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- Keep buffers in sync with on-disk changes and notify when reloaded
+vim.api.nvim_create_autocmd("TermOpen", {
+    pattern = "*",
+    callback = function()
+        if vim.bo.filetype == "" then
+            vim.bo.filetype = "terminal" -- or any other identity
+        end
+    end,
+})
+
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
     callback = function()
         -- checktime is invalid inside the command-line window
